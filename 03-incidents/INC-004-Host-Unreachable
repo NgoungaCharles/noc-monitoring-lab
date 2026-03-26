@@ -1,0 +1,31 @@
+# File: 03-incidents/INC-004-Host-Unreachable.md
+
+# INC-004 — Host Unreachable: NOC-WinServer
+
+| Field | Detail |
+|---|---|
+| Incident ID | INC-004 |
+| Date | 2026-03-26 |
+| Severity | DISASTER (P1) |
+| Affected host | NOC-WinServer |
+| Alert source | Zabbix 6.4 |
+| Status | Resolved |
+
+## Timeline
+| Time | Action |
+|---|---|
+| 12:20 | icmpping item enters "Not Supported" state |
+| 12:23| 	Zabbix trigger fires — Host unreachable |
+| 12:25 | 	Ticket INC-004 opened in ITSM |
+| 12:23 | Configuration fixed: Item Type set to "Simple check" |
+| 12:25 | 	Permissions fixed: chmod u+s /usr/bin/fping |
+| 12:27 | Alert clears — ticket resolved |
+
+## Root cause
+Incorrect Zabbix item type and missing server-side fping permissions and putting the VM on pause mode
+
+## SLA
+| Metric | Target | Actual | Status |
+|---|---|---|---|
+| Time to detect | <5 min | 2 min | MET |
+| Time to resolve | <60 min | 6 min | MET |
